@@ -98,8 +98,25 @@ body.no-doc .doc-only { display: none; }
 
 /* ---------------------------------------------------------------- 본문 */
 #main { flex: 1; display: flex; min-height: 0; }
-#sidebar { width: 260px; flex: none; background: var(--chrome); border-right: 1px solid var(--line); overflow: auto; }
-.side-title { padding: 12px 14px 6px; font-weight: 600; color: var(--muted); font-size: 12px; }
+#sidebar { width: 196px; flex: none; background: var(--chrome); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+#side-tabs { display: flex; gap: 2px; padding: 8px 8px 6px; border-bottom: 1px solid var(--line); flex: none; }
+#side-tabs:empty { display: none; }
+.side-tab { flex: 1; border: 0; background: none; padding: 5px 0; border-radius: 6px; cursor: pointer; color: var(--muted); font-size: 12px; }
+.side-tab:hover { background: var(--hover); }
+.side-tab.active { background: var(--chrome-2); color: var(--text); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+#side-body { flex: 1; overflow: auto; position: relative; }
+.outline { padding: 6px 0; }
+.thumbs { padding: 10px 0 16px; }
+.thumb-item { padding: 6px 0 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.thumb-frame { position: relative; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,.1); border-radius: 2px; }
+.thumb-frame:not(.ready)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(0,0,0,.04), transparent); }
+.thumb-frame canvas { display: block; width: 100%; height: 100%; }
+.thumb-item:hover .thumb-frame { box-shadow: 0 0 0 2px var(--line), 0 2px 6px rgba(0,0,0,.15); }
+.thumb-item.active .thumb-frame { box-shadow: 0 0 0 3px var(--accent); }
+.thumb-num { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.thumb-item.active .thumb-num { color: var(--accent); font-weight: 700; }
+.thumb-clone { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; margin: 0 !important; box-shadow: none !important; }
+body.invert-docs .thumb-frame { filter: invert(.92) hue-rotate(180deg); }
 .outline-item { padding: 5px 10px; border-radius: 6px; margin: 0 6px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .outline-item:hover { background: var(--hover); }
 .outline-empty { padding: 8px 14px; color: var(--muted); }

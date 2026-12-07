@@ -47,8 +47,7 @@ export async function render({ root, pane, file, app }) {
   container.className = 'pdf-root';
   root.append(container);
 
-  let sidebarComp = 0;
-  const avail = () => Math.max(200, pane.clientWidth - 56 - sidebarComp);
+  const avail = () => Math.max(200, pane.clientWidth - 56);
   const fitZoom = () => avail() / (sizes[0].w * CSS_UNITS);
   // 목차
   let outline = [];
@@ -57,10 +56,7 @@ export async function render({ root, pane, file, app }) {
     const map = (items) => (items || []).map((it) => ({ title: it.title || '(제목 없음)', dest: it.dest, url: it.url, items: map(it.items) }));
     outline = map(raw);
   } catch { /* 무시 */ }
-  const side = document.getElementById('sidebar');
-  sidebarComp = outline.length && side && side.classList.contains('hidden') && !document.body.classList.contains('worker-mode') ? 260 : 0;
   let zoom = Math.max(0.5, Math.min(1.25, fitZoom()));
-  sidebarComp = 0;
   let destroyed = false;
 
   const pages = [];
@@ -298,8 +294,21 @@ export async function render({ root, pane, file, app }) {
     await Promise.all(jobs);
   }
 
+  async function renderThumb(i, width) {
+    const page = await getPage(i);
+    const base = page.getViewport({ scale: 1 });
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const vp = page.getViewport({ scale: (width / base.width) * dpr });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(vp.width);
+    canvas.height = Math.floor(vp.height);
+    await page.render({ canvas, canvasContext: canvas.getContext('2d', { alpha: false }), viewport: vp }).promise;
+    return canvas;
+  }
+
   return {
     outline,
+    thumbs: { count: () => n, size: (i) => sizes[i], render: renderThumb },
     getZoom: () => zoom,
     setZoom,
     fitWidth: () => setZoom(fitZoom()),

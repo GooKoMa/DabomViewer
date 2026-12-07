@@ -1,6 +1,6 @@
 {
   "name": "dabom-viewer",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "다봄 뷰어 - PDF, 한글, 워드, 엑셀, 파워포인트 문서 뷰어",
   "main": "src/main.js",
   "scripts": {

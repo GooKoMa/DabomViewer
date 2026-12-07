@@ -109,7 +109,7 @@ let settings = null;
 function getSettings() {
   if (!settings) {
     settings = Object.assign(
-      { theme: 'system', invertDocs: false, autoReload: true, bounds: null, maximized: false, sofficePath: '' },
+      { theme: 'system', invertDocs: false, autoReload: true, showSidebar: true, bounds: null, maximized: false, sofficePath: '' },
       readJson(settingsPath(), {}),
     );
   }
@@ -373,7 +373,7 @@ function registerIpc() {
   ipcMain.handle('settings:get', () => getSettings());
   ipcMain.handle('settings:set', (_e, patch) => {
     const s = getSettings();
-    for (const k of ['theme', 'invertDocs', 'autoReload', 'sofficePath']) if (k in patch) s[k] = patch[k];
+    for (const k of ['theme', 'invertDocs', 'autoReload', 'showSidebar', 'sofficePath']) if (k in patch) s[k] = patch[k];
     if ('theme' in patch) nativeTheme.themeSource = s.theme;
     saveSettings();
     return s;

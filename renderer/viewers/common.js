@@ -72,3 +72,46 @@ export function scrollPaneTo(pane, el, block = 'start') {
   pane.scrollTop += dy;
   if (er.left < pr.left || er.right > pr.right) pane.scrollLeft += er.left - pr.left - pane.clientWidth / 3;
 }
+
+// 화면에 그려진 쪽 요소를 복제해 축소한 썸네일 (HWP·DOCX·PPTX처럼 HTML로 그리는 문서용)
+// wrapClass: 원본 쪽이 특정 부모 클래스 아래에서만 스타일이 먹는 경우 그 클래스를 감싸 준다
+export function domThumbs(getEls, wrapClass) {
+  const zoomOf = (el) => {
+    let z = 1;
+    for (let p = el; p; p = p.parentElement) { const v = parseFloat(p.style && p.style.zoom); if (v) z *= v; }
+    return z;
+  };
+  return {
+    count: () => getEls().length,
+    size: (i) => {
+      const el = getEls()[i];
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { w: r.width, h: r.height };
+    },
+    render: (i, width) => {
+      const el = getEls()[i];
+      if (!el) return null;
+      const z = zoomOf(el);
+      const w = el.offsetWidth / (z || 1) || el.offsetWidth;
+      const hgt = el.offsetHeight / (z || 1) || el.offsetHeight;
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      clone.querySelectorAll('mark.find-hit').forEach((m) => m.replaceWith(document.createTextNode(m.textContent)));
+      clone.removeAttribute('id');
+      clone.classList.add('thumb-clone');
+      Object.assign(clone.style, { width: `${w}px`, height: `${hgt}px`, transform: `scale(${width / w})` });
+      // 원본이 부모에게서 물려받던 글꼴·색을 그대로 넘겨준다
+      const pcs = getComputedStyle(el.parentElement || el);
+      const wrap = document.createElement('div');
+      if (wrapClass) wrap.className = wrapClass;
+      wrap.style.cssText = 'all: initial; display: block; position: absolute; inset: 0; background: transparent; padding: 0; margin: 0;';
+      Object.assign(wrap.style, {
+        fontFamily: pcs.fontFamily, fontSize: pcs.fontSize, fontWeight: pcs.fontWeight, lineHeight: pcs.lineHeight,
+        color: pcs.color, letterSpacing: pcs.letterSpacing, wordBreak: pcs.wordBreak, whiteSpace: pcs.whiteSpace,
+      });
+      wrap.append(clone);
+      return wrap;
+    },
+  };
+}

@@ -1,6 +1,6 @@
 // Word(.docx) 뷰어 - docx-preview
 import { renderAsync } from 'docx-preview';
-import { officeNotice, scrollPaneTo } from './common.js';
+import { officeNotice, scrollPaneTo, domThumbs } from './common.js';
 
 export async function render({ root, file, app }) {
   const host = document.createElement('div');
@@ -41,6 +41,7 @@ export async function render({ root, file, app }) {
   const pane = root.parentElement;
   return {
     zoomTarget: host,
+    thumbs: domThumbs(sections, 'docx-wrapper'),
     printMargin: '0',
     printPageSize: pageSize,
     pageInfo: () => {

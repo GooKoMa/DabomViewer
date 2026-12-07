@@ -1,7 +1,7 @@
 // 한글(.hwp, HWP 5.x) 뷰어 - hwp.js, 실패하면 문서에 들어 있는 미리보기(텍스트/이미지)로 대체
 import { Viewer } from 'hwp.js';
 import * as CFB from 'cfb';
-import { officeNotice, scrollPaneTo } from './common.js';
+import { officeNotice, scrollPaneTo, domThumbs } from './common.js';
 
 function readStream(cfb, name) {
   const e = CFB.find(cfb, name);
@@ -108,6 +108,7 @@ export async function render({ root, file, app }) {
     const first = pages[0];
     return {
       zoomTarget: host,
+      thumbs: domThumbs(() => pages),
       printMargin: '0',
       printPageSize: first ? `${first.style.width} ${first.style.height}` : null,
       pageInfo: () => {

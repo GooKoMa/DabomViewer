@@ -14,7 +14,7 @@
     <div class="toolbar">
       <button class="tb" id="btn-open" title="열기 (Ctrl+O)"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3z"/><path d="M3 10h18l-2 9H5z"/></svg></button>
       <span class="sep"></span>
-      <button class="tb doc-only" id="btn-sidebar" title="목차 (Ctrl+B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+      <button class="tb doc-only" id="btn-sidebar" title="썸네일 · 목차 (Ctrl+B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
       <button class="tb doc-only" id="btn-zoom-out" title="축소 (Ctrl+-)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
       <button class="zoom-label doc-only" id="zoom-label" title="폭 맞춤 / 100% 전환 (Ctrl+0)">100%</button>
       <button class="tb doc-only" id="btn-zoom-in" title="확대 (Ctrl++)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -38,7 +38,7 @@
   </div>
 
   <main id="main">
-    <aside id="sidebar" class="chrome hidden"><div class="side-title">목차</div><div id="side-body"></div></aside>
+    <aside id="sidebar" class="chrome hidden"><div id="side-tabs"></div><div id="side-body"></div></aside>
     <section id="panes"></section>
   </main>
 

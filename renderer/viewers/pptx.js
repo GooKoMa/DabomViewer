@@ -1,7 +1,7 @@
 // PowerPoint(.pptx) 뷰어 - pptx-preview
 import { init } from 'pptx-preview';
 import JSZip from 'jszip';
-import { officeNotice, scrollPaneTo } from './common.js';
+import { officeNotice, scrollPaneTo, domThumbs } from './common.js';
 
 export async function render({ root, pane, file, app }) {
   // 슬라이드 비율을 presentation.xml에서 읽는다
@@ -31,6 +31,7 @@ export async function render({ root, pane, file, app }) {
 
   return {
     zoomTarget: host,
+    thumbs: domThumbs(slides, 'pptx-preview-wrapper'),
     initialZoom: fit,
     printMargin: '0',
     printPageSize: `${width}px ${Math.round(width * ratio)}px`,
