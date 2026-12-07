@@ -1,0 +1,52 @@
+{
+  "name": "dabom-viewer",
+  "version": "1.1.0",
+  "description": "다봄 뷰어 - PDF, 한글, 워드, 엑셀, 파워포인트 문서 뷰어",
+  "main": "src/main.js",
+  "scripts": {
+    "build:renderer": "node scripts/build-renderer.mjs",
+    "start": "npm run build:renderer && electron .",
+    "dist:win": "npm run build:renderer && node scripts/package-win.mjs"
+  },
+  "author": "GooKoMa",
+  "license": "MIT",
+  "devDependencies": {
+    "docx-preview": "^0.4.1",
+    "dompurify": "^3.5.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.12.0",
+    "hwp.js": "^0.0.3",
+    "jszip": "^3.10.2",
+    "marked": "^18.4.0",
+    "pdfjs-dist": "^5.7.284",
+    "playwright-core": "^1.65.2",
+    "pptx-preview": "^1.0.7",
+    "resedit": "^3.1.1",
+    "xlsx": "^0.18.5"
+  },
+  "productName": "DabomViewer",
+  "build": {
+    "appId": "kr.dabom.viewer",
+    "productName": "DabomViewer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "out/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false
+    },
+    "electronLanguages": [
+      "ko",
+      "en-US"
+    ]
+  }
+}
