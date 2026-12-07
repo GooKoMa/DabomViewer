@@ -70,7 +70,7 @@ npm run dist:win        # → dist/DabomViewer-Setup-1.0.0.exe
 
 electron-builder 내장 NSIS 대상은 리눅스에서 Wine이 필요해서 쓰지 않는다.
 대신 `win-unpacked` 폴더만 electron-builder로 만들고, exe 아이콘·버전 정보는 `resedit`(순수 JS)으로 넣고, 설치 프로그램은 `build/installer.nsi`를 `makensis`로 직접 만든다.
-`v*` 태그를 올리면 `.github/workflows/build-windows.yml`이 설치 파일을 빌드해 Releases에 올린다 (고정 주소 `releases/latest/download/DabomViewer-Setup.exe`).
+`main`에 푸시하면 `.github/workflows/build-windows.yml`이 설치 파일을 빌드해 package.json 버전으로 Releases에 올린다 (고정 주소 `releases/latest/download/DabomViewer-Setup.exe`).
 
 코드 서명이 없어서 처음 실행할 때 SmartScreen 경고("Windows의 PC 보호")가 뜬다. [추가 정보] → [실행]으로 넘어가면 된다.
 
